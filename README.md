@@ -26,7 +26,7 @@ Run the install script with bash. Your login shell can be zsh — that does not 
 /bin/bash ~/dotfiles/install.sh
 ```
 
-This installs Homebrew, uv, and Homebrew packages (stow, zsh, plugins, powerlevel10k, zoxide, eza, the Meslo Nerd Font, neovim, gh), then stows the zsh and gh configs into your home directory. An existing `~/.zshrc` or `~/.zprofile` is moved to `<name>.pre-stow` first.
+This installs Homebrew, uv, and Homebrew packages (stow, zsh, plugins, powerlevel10k, zoxide, eza, fzf, the Meslo Nerd Font, neovim, gh), then stows the zsh and gh configs into your home directory. An existing `~/.zshrc` or `~/.zprofile` is moved to `<name>.pre-stow` first.
 
 Afterwards:
 

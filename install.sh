@@ -35,6 +35,9 @@ brew install zoxide
 # eza (aliased to ls in stowed ~/.zshrc)
 brew install eza
 
+# fzf (key bindings loaded in stowed ~/.zshrc, also used by zoxide's `zi`)
+brew install fzf
+
 # Nerd Font for the eza icons; set the terminal font to "MesloLGS Nerd Font"
 brew install --cask font-meslo-lg-nerd-font
 
