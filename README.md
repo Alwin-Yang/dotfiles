@@ -1,5 +1,7 @@
 # dotfiles
 
+English | [简体中文](README.zh-CN.md)
+
 macOS (Apple Silicon) branch. Configs are linked into `~` with [GNU stow](https://www.gnu.org/software/stow/).
 
 ## What is here
@@ -125,7 +127,7 @@ rex config check && rex config reload
 
 `install.sh` installs neovim but does not link anything for it, because there is no config yet.
 
-- [nvim/README.md](nvim/README.md): the everyday commands, in Chinese.
+- [nvim/README.md](nvim/README.md): the everyday commands.
 - `nvim/.config/nvim/`: where `init.lua` will go. Once it has files, link it with `cd ~/dotfiles && stow -t ~ nvim` and add `nvim` to the stow line in `install.sh`.
 
 ## Branches

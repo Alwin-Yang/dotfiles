@@ -1,156 +1,158 @@
-# Neovim 常用操作
+# Neovim cheat sheet
 
-够日常改配置文件、写点代码用的最小集合。想系统学一遍，在 nvim 里输入 `:Tutor`，自带的交互教程，大约 30 分钟。
+English | [简体中文](README.zh-CN.md)
 
-## 先记住这几条
+The smallest set that covers editing config files and a bit of code. For a full walkthrough, type `:Tutor` inside nvim: it is the built-in interactive tutorial and takes about 30 minutes.
 
-| 想做的事 | 怎么做 |
+## Remember these first
+
+| To do this | Do this |
 |---|---|
-| 打开文件 | `nvim 文件名` |
-| 开始打字 | 按 `i` |
-| 停止打字，回到普通模式 | 按 `Esc` |
-| 保存 | `:w` 回车 |
-| 退出 | `:q` 回车 |
-| 保存并退出 | `:wq` 回车 |
-| 不保存直接退出 | `:q!` 回车 |
-| 撤销 / 重做 | `u` / `Ctrl-r` |
+| Open a file | `nvim filename` |
+| Start typing | press `i` |
+| Stop typing, back to Normal mode | press `Esc` |
+| Save | `:w` then Enter |
+| Quit | `:q` then Enter |
+| Save and quit | `:wq` then Enter |
+| Quit without saving | `:q!` then Enter |
+| Undo / redo | `u` / `Ctrl-r` |
 
-不知道自己在哪个模式、按键没反应时，先按两下 `Esc`。
+If you do not know which mode you are in, or keys do nothing, press `Esc` twice first.
 
-## 四种模式
+## The four modes
 
-| 模式 | 怎么进 | 用来做什么 |
+| Mode | How to enter | Used for |
 |---|---|---|
-| 普通（Normal） | `Esc` | 移动、删除、复制。打开文件时默认在这里 |
-| 插入（Insert） | `i` `a` `o` 等 | 打字 |
-| 可视（Visual） | `v` `V` `Ctrl-v` | 选中一段文字 |
-| 命令（Command） | `:` | 保存、退出、替换等命令 |
+| Normal | `Esc` | moving, deleting, copying. A file opens in this mode |
+| Insert | `i`, `a`, `o` and others | typing |
+| Visual | `v`, `V`, `Ctrl-v` | selecting text |
+| Command | `:` | commands such as save, quit, replace |
 
-左下角会显示 `-- INSERT --` 或 `-- VISUAL --`；什么都不显示就是普通模式。
+The bottom-left corner shows `-- INSERT --` or `-- VISUAL --`. When it shows nothing, you are in Normal mode.
 
-## 移动
+## Moving
 
-都在普通模式下按。
+All of these are pressed in Normal mode.
 
-| 按键 | 移动到 |
+| Keys | Moves to |
 |---|---|
-| `h` `j` `k` `l` | 左、下、上、右（方向键也行） |
-| `w` / `b` | 下一个 / 上一个单词开头 |
-| `0` / `$` | 行首 / 行尾 |
-| `^` | 行内第一个非空白字符 |
-| `gg` / `G` | 文件开头 / 文件末尾 |
-| `42G` 或 `:42` | 第 42 行 |
-| `Ctrl-d` / `Ctrl-u` | 向下 / 向上翻半页 |
-| `%` | 跳到配对的括号 |
-| `f` 加一个字符 | 本行里下一个该字符，例如 `f=` |
+| `h` `j` `k` `l` | left, down, up, right (arrow keys work too) |
+| `w` / `b` | start of the next / previous word |
+| `0` / `$` | start / end of the line |
+| `^` | first non-blank character of the line |
+| `gg` / `G` | start / end of the file |
+| `42G` or `:42` | line 42 |
+| `Ctrl-d` / `Ctrl-u` | half a page down / up |
+| `%` | the matching bracket |
+| `f` plus a character | the next such character on this line, for example `f=` |
 
-## 进入插入模式
+## Entering Insert mode
 
-| 按键 | 从哪里开始打字 |
+| Key | Where typing starts |
 |---|---|
-| `i` / `a` | 光标前 / 光标后 |
-| `I` / `A` | 行首 / 行尾 |
-| `o` / `O` | 在下方 / 上方新开一行 |
+| `i` / `a` | before / after the cursor |
+| `I` / `A` | start / end of the line |
+| `o` / `O` | a new line below / above |
 
-## 删除和修改
+## Deleting and changing
 
-| 按键 | 作用 |
+| Keys | Does |
 |---|---|
-| `x` | 删除光标下的一个字符 |
-| `dd` | 删除整行 |
-| `dw` | 删除到下一个单词开头 |
-| `D` | 删除到行尾 |
-| `cw` | 删掉这个单词并开始打字 |
-| `cc` | 清空这一行并开始打字 |
-| `r` 加一个字符 | 把光标下的字符换成它 |
-| `J` | 把下一行接到这一行后面 |
-| `.` | 重复上一次修改 |
+| `x` | deletes the character under the cursor |
+| `dd` | deletes the whole line |
+| `dw` | deletes up to the start of the next word |
+| `D` | deletes to the end of the line |
+| `cw` | deletes the word and starts typing |
+| `cc` | clears the line and starts typing |
+| `r` plus a character | replaces the character under the cursor with it |
+| `J` | joins the next line onto this one |
+| `.` | repeats the last change |
 
-前面加数字表示重复次数：`3dd` 删除 3 行，`5j` 向下 5 行。
+A number in front repeats the command: `3dd` deletes 3 lines, `5j` moves down 5 lines.
 
-## 动作 + 范围
+## Action + range
 
-大多数操作是"做什么"加"对哪一段"拼起来的，记住这个规律比背按键管用。
+Most commands are built from "what to do" plus "which text". Knowing this pattern beats memorizing keys.
 
-| 做什么 | 对哪一段 | 例子 |
+| What to do | Which text | Example |
 |---|---|---|
-| `d` 删除 | `w` 到下个单词 | `dw` |
-| `c` 修改（删掉并进入插入） | `$` 到行尾 | `c$` |
-| `y` 复制 | `iw` 光标所在的单词 | `yiw` |
-| | `i"` 引号里面的内容 | `ci"` 改掉引号里的内容 |
-| | `i(` 括号里面的内容 | `di(` 清空括号里的内容 |
-| | `ip` 光标所在的段落 | `yip` 复制整段 |
+| `d` delete | `w` to the next word | `dw` |
+| `c` change (delete, then Insert mode) | `$` to the end of the line | `c$` |
+| `y` copy | `iw` the word under the cursor | `yiw` |
+| | `i"` the text inside the quotes | `ci"` changes the text inside the quotes |
+| | `i(` the text inside the brackets | `di(` empties the brackets |
+| | `ip` the paragraph under the cursor | `yip` copies the paragraph |
 
-## 复制和粘贴
+## Copy and paste
 
-| 按键 | 作用 |
+| Keys | Does |
 |---|---|
-| `yy` | 复制整行 |
-| `yw` | 复制一个单词 |
-| `p` / `P` | 粘贴到光标后 / 光标前 |
-| `"+y` | 复制到系统剪贴板（先选中，或后面跟范围，如 `"+yy`） |
-| `"+p` | 从系统剪贴板粘贴 |
+| `yy` | copies the whole line |
+| `yw` | copies a word |
+| `p` / `P` | pastes after / before the cursor |
+| `"+y` | copies to the system clipboard (select first, or add a range, as in `"+yy`) |
+| `"+p` | pastes from the system clipboard |
 
-删除的内容也会进入粘贴缓冲，所以 `dd` 再 `p` 就是剪切并粘贴。
+Deleted text also goes into the paste buffer, so `dd` followed by `p` is cut and paste.
 
-用可视模式选中再操作：
+Select in Visual mode, then act on the selection:
 
-| 按键 | 选中方式 |
+| Key | Selects |
 |---|---|
-| `v` | 按字符选 |
-| `V` | 按整行选 |
-| `Ctrl-v` | 按矩形块选 |
+| `v` | by character |
+| `V` | by whole line |
+| `Ctrl-v` | a rectangular block |
 
-选中后按 `y` 复制、`d` 删除、`c` 修改、`>` / `<` 缩进。
+With text selected, press `y` to copy, `d` to delete, `c` to change, `>` / `<` to indent.
 
-## 搜索和替换
+## Search and replace
 
-| 输入 | 作用 |
+| Type | Does |
 |---|---|
-| `/文字` 回车 | 向下搜索 |
-| `?文字` 回车 | 向上搜索 |
-| `n` / `N` | 下一个 / 上一个结果 |
-| `*` | 搜索光标下的单词 |
-| `:noh` | 取消搜索高亮 |
-| `:s/旧/新/g` | 替换当前行里所有的"旧" |
-| `:%s/旧/新/g` | 替换整个文件 |
-| `:%s/旧/新/gc` | 替换整个文件，每一处都问一下 |
+| `/text` then Enter | searches downward |
+| `?text` then Enter | searches upward |
+| `n` / `N` | next / previous match |
+| `*` | searches for the word under the cursor |
+| `:noh` | clears the search highlight |
+| `:s/old/new/g` | replaces every "old" on the current line |
+| `:%s/old/new/g` | replaces in the whole file |
+| `:%s/old/new/gc` | replaces in the whole file, asking at each match |
 
-## 多个文件和分屏
+## Several files and splits
 
-| 输入 | 作用 |
+| Type | Does |
 |---|---|
-| `:e 文件名` | 打开另一个文件 |
-| `:ls` | 列出已打开的文件 |
-| `:bn` / `:bp` | 下一个 / 上一个文件 |
-| `:bd` | 关掉当前文件 |
-| `:sp` / `:vsp` | 上下 / 左右分屏，后面可以跟文件名 |
-| `Ctrl-w` 再按 `h` `j` `k` `l` | 在分屏之间移动 |
-| `Ctrl-w` 再按 `q` | 关掉当前分屏 |
+| `:e filename` | opens another file |
+| `:ls` | lists the open files |
+| `:bn` / `:bp` | next / previous file |
+| `:bd` | closes the current file |
+| `:sp` / `:vsp` | splits top and bottom / side by side; a filename may follow |
+| `Ctrl-w` then `h` `j` `k` `l` | moves between splits |
+| `Ctrl-w` then `q` | closes the current split |
 
-## 其他
+## Other
 
-| 输入 | 作用 |
+| Type | Does |
 |---|---|
-| `:set number` | 显示行号 |
-| `:set relativenumber` | 显示相对行号，配合 `5j` 这类跳转 |
-| `:help 关键词` | 查帮助，例如 `:help dd` |
-| `:Tutor` | 自带的交互教程 |
+| `:set number` | shows line numbers |
+| `:set relativenumber` | shows relative line numbers, handy with jumps like `5j` |
+| `:help keyword` | opens help, for example `:help dd` |
+| `:Tutor` | the built-in interactive tutorial |
 
-## 配置
+## Configuration
 
-配置文件放在 `~/.config/nvim/init.lua`，对应这个仓库里的 `nvim/.config/nvim/`。现在还是空的，nvim 用的是默认设置。
+The config file is `~/.config/nvim/init.lua`, which is `nvim/.config/nvim/` in this repo. It is empty for now, so nvim runs with its defaults.
 
-以后要加配置，可以从这几行开始：
+When you want a config, these lines are a start:
 
 ```lua
 -- ~/.config/nvim/init.lua
-vim.opt.number = true           -- 行号
-vim.opt.relativenumber = true   -- 相对行号
-vim.opt.expandtab = true        -- Tab 键输入空格
-vim.opt.shiftwidth = 2          -- 缩进宽度
+vim.opt.number = true           -- line numbers
+vim.opt.relativenumber = true   -- relative line numbers
+vim.opt.expandtab = true        -- Tab inserts spaces
+vim.opt.shiftwidth = 2          -- indent width
 vim.opt.tabstop = 2
-vim.opt.ignorecase = true       -- 搜索不分大小写
-vim.opt.smartcase = true        -- 搜索词里有大写时才区分
-vim.opt.clipboard = "unnamedplus"  -- y 和 p 直接用系统剪贴板
+vim.opt.ignorecase = true       -- search ignores case
+vim.opt.smartcase = true        -- unless the search has a capital letter
+vim.opt.clipboard = "unnamedplus"  -- y and p use the system clipboard
 ```
