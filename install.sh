@@ -51,6 +51,6 @@ for f in .zshrc .zprofile; do
 done
 
 # Stow dotfiles packages
-stow -R -t ~ zsh uv gh nvim textstudio
+stow -R -t ~ zsh uv gh textstudio
 
 echo "Dotfiles setup complete!"
