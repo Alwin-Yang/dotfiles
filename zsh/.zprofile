@@ -11,7 +11,6 @@ path=(
   "$HOME/miniconda3/bin"
   "$HOME/miniconda3/condabin"
   /Library/Frameworks/Python.framework/Versions/3.13/bin
-  /Library/Frameworks/Python.framework/Versions/3.8/bin
   /Library/Frameworks/Python.framework/Versions/3.10/bin
   $path
 )
