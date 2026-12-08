@@ -26,8 +26,17 @@ brew install stow
 brew install zsh
 brew install zsh-autosuggestions zsh-syntax-highlighting
 
-# zoxide (configured in stowed ~/.zshrc)
+# powerlevel10k prompt (sourced in stowed ~/.zshrc; its wizard writes ~/.p10k.zsh on first start)
+brew install powerlevel10k
+
+# zoxide (configured in stowed ~/.zshrc, aliased to cd)
 brew install zoxide
+
+# eza (aliased to ls in stowed ~/.zshrc)
+brew install eza
+
+# Nerd Font for the eza icons; set the terminal font to "MesloLGS Nerd Font"
+brew install --cask font-meslo-lg-nerd-font
 
 # neovim
 brew install neovim
@@ -60,6 +69,6 @@ for f in .zshrc .zprofile; do
 done
 
 # .DS_Store files that Finder drops into the packages would conflict in ~/.config
-stow -R --ignore='\.DS_Store' -t ~ zsh uv gh
+stow -R --ignore='\.DS_Store' -t ~ zsh gh
 
 echo "Dotfiles setup complete!"
