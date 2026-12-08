@@ -9,6 +9,7 @@ macOS (Apple Silicon) branch. Configs are linked into `~` with [GNU stow](https:
 | `zsh/` | `~/.zshrc`, `~/.zprofile` | shell: `PATH`, completion, history, aliases, prompt, plugins |
 | `gh/` | `~/.config/gh` | GitHub CLI settings (no token) |
 | `rex/` | `~/.config/rex` | Rex terminal: `init.lua` and the Dracula theme file |
+| `nvim/` | not linked by the script | Neovim: a [cheat sheet](nvim/README.md); no config yet |
 
 `install.sh` installs the tools and links the packages.
 
@@ -119,6 +120,13 @@ After an edit:
 ```bash
 rex config check && rex config reload
 ```
+
+## Neovim
+
+`install.sh` installs neovim but does not link anything for it, because there is no config yet.
+
+- [nvim/README.md](nvim/README.md): the everyday commands, in Chinese.
+- `nvim/.config/nvim/`: where `init.lua` will go. Once it has files, link it with `cd ~/dotfiles && stow -t ~ nvim` and add `nvim` to the stow line in `install.sh`.
 
 ## Branches
 
