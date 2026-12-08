@@ -41,11 +41,14 @@ brew install fzf
 # Nerd Font for the eza icons; set the terminal font to "MesloLGS Nerd Font"
 brew install --cask font-meslo-lg-nerd-font
 
-# neovim
+# neovim (config is stowed in step 4)
 brew install neovim
 
 # gh (config is stowed in step 4)
 brew install gh
+
+# htop (process monitor) and lazygit (git in a full-screen interface)
+brew install htop lazygit
 
 # --- 3. uv --------------------------------------------------------------------
 
@@ -72,6 +75,6 @@ for f in .zshrc .zprofile; do
 done
 
 # .DS_Store files that Finder drops into the packages would conflict in ~/.config
-stow -R --ignore='\.DS_Store' -t ~ zsh gh rex
+stow -R --ignore='\.DS_Store' -t ~ zsh gh rex nvim
 
 echo "Dotfiles setup complete!"
