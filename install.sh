@@ -2,7 +2,8 @@
 
 set -euo pipefail
 
-# Install Homebrew
+# --- 1. Homebrew --------------------------------------------------------------
+
 if ! command -v brew &>/dev/null; then
     echo "Installing Homebrew..."
     NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -16,7 +17,27 @@ eval "$("$BREW_BIN" shellenv)"
 
 brew analytics off
 
-# Install uv (standalone installer; sourced via ~/.local/bin/env in stowed ~/.zshrc)
+# --- 2. Homebrew packages -----------------------------------------------------
+
+# stow: links the configs in this repo into ~ (step 4)
+brew install stow
+
+# zsh and plugins (sourced in stowed ~/.zshrc)
+brew install zsh
+brew install zsh-autosuggestions zsh-syntax-highlighting
+
+# zoxide (configured in stowed ~/.zshrc)
+brew install zoxide
+
+# neovim
+brew install neovim
+
+# gh (config is stowed in step 4)
+brew install gh
+
+# --- 3. uv --------------------------------------------------------------------
+
+# Standalone installer; sourced via ~/.local/bin/env in stowed ~/.zshrc
 [ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
 if ! command -v uv &>/dev/null; then
     echo "Installing uv..."
@@ -25,20 +46,8 @@ else
     echo "✅ uv already installed"
 fi
 
-# Install stow
-brew install stow
+# --- 4. Link configs with stow ------------------------------------------------
 
-# Install zsh and plugins
-brew install zsh
-brew install zsh-autosuggestions zsh-syntax-highlighting
-
-# Install zoxide (configured in stowed ~/.zshrc)
-brew install zoxide
-
-# Install neovim
-brew install neovim
-
-# Navigate to dotfiles directory
 echo "Stowing dotfiles..."
 cd "$HOME/dotfiles" || exit
 
@@ -50,7 +59,7 @@ for f in .zshrc .zprofile; do
     fi
 done
 
-# Stow dotfiles packages
-stow -R -t ~ zsh uv gh textstudio
+# .DS_Store files that Finder drops into the packages would conflict in ~/.config
+stow -R --ignore='\.DS_Store' -t ~ zsh uv gh
 
 echo "Dotfiles setup complete!"

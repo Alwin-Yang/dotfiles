@@ -2,7 +2,7 @@
 # Environment and PATH only. Aliases, plugins and prompt go in .zshrc.
 # Managed with stow from ~/dotfiles (branch: mac).
 
-typeset -U path  # drop duplicate PATH entries
+typeset -U path PATH  # drop duplicate PATH entries
 
 # Runtimes and tools. Earlier entries win.
 path=(
