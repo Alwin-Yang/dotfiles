@@ -2,12 +2,6 @@
 
 set -euo pipefail
 
-# Install build tools (Linux only; macOS uses Homebrew/Xcode CLI tools)
-if [[ "$(uname -s)" != "Darwin" ]]; then
-    sudo apt-get update
-    sudo apt-get install -y build-essential procps curl file git
-fi
-
 # Install Homebrew
 if ! command -v brew &>/dev/null; then
     echo "Installing Homebrew..."
@@ -16,16 +10,9 @@ else
     echo "✅ Homebrew already installed"
 fi
 
-# Put brew on PATH for this script, and persist it for future zsh sessions
-if [[ "$(uname -s)" == "Darwin" ]]; then
-    [[ -x /opt/homebrew/bin/brew ]] && BREW_BIN=/opt/homebrew/bin/brew || BREW_BIN=/usr/local/bin/brew
-else
-    BREW_BIN=/home/linuxbrew/.linuxbrew/bin/brew
-fi
+# Put brew on PATH for this script (future zsh sessions get it from the stowed ~/.zprofile)
+BREW_BIN=/opt/homebrew/bin/brew
 eval "$("$BREW_BIN" shellenv)"
-if ! grep -qs "brew shellenv" "$HOME/.zprofile"; then
-    echo "eval \"\$($BREW_BIN shellenv)\"" >> "$HOME/.zprofile"
-fi
 
 brew analytics off
 
@@ -48,12 +35,20 @@ brew install zsh-autosuggestions zsh-syntax-highlighting
 # Install zoxide (configured in stowed ~/.zshrc)
 brew install zoxide
 
+# Install neovim
+brew install neovim
+
 # Navigate to dotfiles directory
 echo "Stowing dotfiles..."
 cd "$HOME/dotfiles" || exit
 
-# Install neovim
-brew install neovim
+# stow refuses to link over a real file, so move existing zsh configs aside first
+for f in .zshrc .zprofile; do
+    if [[ -e "$HOME/$f" && ! -L "$HOME/$f" ]]; then
+        echo "Moving existing ~/$f to ~/$f.pre-stow"
+        mv "$HOME/$f" "$HOME/$f.pre-stow"
+    fi
+done
 
 # Stow dotfiles packages
 stow -R -t ~ zsh uv gh nvim textstudio
