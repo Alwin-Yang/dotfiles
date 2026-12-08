@@ -1,0 +1,16 @@
+-- ~/.config/rex/init.lua: Rex key bindings.
+-- Managed with stow from ~/dotfiles (branch: mac).
+--
+-- After editing:  rex config check && rex config reload
+-- See every binding the server loaded:  rex keymap
+--
+-- No custom bindings yet: Rex for Mac's defaults are used as they are.
+--   cmd+d / shift+cmd+d     split pane right / down
+--   alt+cmd+arrows          focus the pane in that direction
+--   shift+cmd+enter         zoom the focused pane
+--   cmd+t / cmd+k           new tab / change session
+--   shift+cmd+p             command palette
+--
+-- To add one:
+--   rex.bind("cmd+e", "pane.zoom")
+--   rex.bind("ctrl+alt+left", "pane.resize", { direction = "left" })

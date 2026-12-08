@@ -72,6 +72,6 @@ for f in .zshrc .zprofile; do
 done
 
 # .DS_Store files that Finder drops into the packages would conflict in ~/.config
-stow -R --ignore='\.DS_Store' -t ~ zsh gh
+stow -R --ignore='\.DS_Store' -t ~ zsh gh rex
 
 echo "Dotfiles setup complete!"

@@ -26,12 +26,13 @@ Run the install script with bash. Your login shell can be zsh — that does not 
 /bin/bash ~/dotfiles/install.sh
 ```
 
-This installs Homebrew, uv, and Homebrew packages (stow, zsh, plugins, powerlevel10k, zoxide, eza, fzf, the Meslo Nerd Font, neovim, gh), then stows the zsh and gh configs into your home directory. An existing `~/.zshrc` or `~/.zprofile` is moved to `<name>.pre-stow` first.
+This installs Homebrew, uv, and Homebrew packages (stow, zsh, plugins, powerlevel10k, zoxide, eza, fzf, the Meslo Nerd Font, neovim, gh), then stows the zsh, gh and rex configs into your home directory. An existing `~/.zshrc` or `~/.zprofile` is moved to `<name>.pre-stow` first.
 
 Afterwards:
 
 1. Set the terminal font to `MesloLGS Nerd Font` so the prompt and `ls` icons render.
 2. Open a new terminal. The Powerlevel10k wizard starts by itself and writes `~/.p10k.zsh`. Run `p10k configure` to redo it later.
+3. In Rex, run `Import Theme File` from the command palette and pick `~/.config/rex/themes/Dracula`.
 
 ## Zsh
 
@@ -57,4 +58,21 @@ After adding a new file under `zsh/`:
 cd ~/dotfiles && stow -R -t ~ zsh
 ```
 
-Keep this machine on the `mac` branch. `~/.zprofile` links into this working tree, and the other branches have no `zsh/.zprofile`.
+## Rex
+
+`rex/.config/rex` is symlinked to `~/.config/rex` as a whole folder. Rex itself is not installed by `install.sh`.
+
+| File | Holds |
+|---|---|
+| `rex/.config/rex/init.lua` | key bindings; none yet, Rex's defaults are used |
+| `rex/.config/rex/themes/Dracula` | Dracula colors in Ghostty format, imported once through the app |
+
+After an edit:
+
+```bash
+rex config check && rex config reload
+```
+
+## Branch
+
+Keep this machine on the `mac` branch. `~/.zprofile` and `~/.config/rex` link into this working tree, and the other branches do not have those files.
